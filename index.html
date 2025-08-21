@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title_giveaway"></title>
+  <link rel="icon" href="media/favicon.ico">
+
+  <!-- Google Font: Commissioner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:200,900" rel="stylesheet">
+
+  <!-- Extracted styles to external file -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- i18next libs -->
+  <script src="https://unpkg.com/i18next@23/dist/umd/i18next.min.js"></script>
+  <script src="https://unpkg.com/i18next-browser-languagedetector@7/dist/umd/i18nextBrowserLanguageDetector.min.js"></script>
+  <script src="https://unpkg.com/i18next-http-backend@2/i18nextHttpBackend.min.js"></script>
+  <script src="js/i18n-init.js"></script>
+</head>
+<body>
+  <!-- Hero GIF -->
+  <section class="hero-img">
+    <img src="media/hero.gif" alt="Donna Vegana Hero">
+  </section>
+
+  <!-- Menu buttons -->
+  <div class="btn-group">
+    <a href="https://www.donnavegana.com/menu-food" target="_blank" class="btn" data-i18n="menu_food"></a>
+    <a href="https://www.donnavegana.com/menu-drinks" target="_blank" class="btn" data-i18n="menu_drinks"></a>
+  </div>
+
+  <!-- Cover Section -->
+  <section class="cover">
+    <img class="bg-img" src="media/bg.png" alt="Background">
+    <img class="floating-leaf" src="media/leaf.webp" alt="Floating Leaf" style="width:120px; top:200px; right:8%">
+    <div class="inner">
+      <h1 class="text-center" style="font-weight: 1000; text-transform: uppercase; color: var(--leaf-green);" data-i18n="hero_h1"></h1>
+      <p class="text-center" data-i18n="hero_p1"></p>
+      <p class="text-center"><img src="media/pots.webp" alt="greenyGarden Home" style="max-width:500px;width:100%;height:auto;"></p>
+      <p class="text-center" style="font-size:1.5rem;" data-i18n="hero_p2"></p>
+      <p class="text-center" data-i18n="hero_p3"></p>
+      <!-- New Countdown -->
+      <div class="countdown-card">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-top-right">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-bottom-left">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-top-left">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-bottom-right">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-middle-left">
+        <img src="media/leaf.webp" alt="Decorative leaf" class="leaf leaf-middle-right">
+        <div id="countdown">
+          <span class="segment">
+            <span id="days" class="time-part">00</span>
+            <div class="label" data-i18n="days"></div>
+          </span>
+          <span class="segment">
+            <span id="hours" class="time-part">00</span>
+            <div class="label" data-i18n="hours"></div>
+          </span>
+          <span class="segment">
+            <span id="minutes" class="time-part">00</span>
+            <div class="label" data-i18n="mins"></div>
+          </span>
+          <span class="segment">
+            <span id="seconds" class="time-part">00</span>
+            <div class="label" data-i18n="secs"></div>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section form-video-section">
+    <!--video class="video-background" src="bg-02.mp4" autoplay loop muted playsinline></video-->
+    <img src="media/bg-02.gif" alt="Background" class="video-background">
+    <div id="form-placeholder"></div>
+    
+    <div class="fancy-btn-container" style="z-index: 10; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">
+      <a href="https://greenyplus.com/en/products/greenygarden-home" target="_blank" style="text-decoration: none;">
+        <button>
+          <span class="left"></span>
+          <span data-i18n="cta_answers"></span>
+          <span class="right"></span>
+        </button>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // ----- countdown -----
+    // Use viewer's local timezone; no hard-coded offset needed
+    const targetDate = new Date('2025-08-05T15:26:00');
+    const $d = document.getElementById('days');
+    const $h = document.getElementById('hours');
+    const $m = document.getElementById('minutes');
+    const $s = document.getElementById('seconds');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        $d.textContent = $h.textContent = $m.textContent = $s.textContent = '00';
+        clearInterval(timer);
+        return;
+      }
+      const secs = Math.floor(diff / 1000);
+      const days = Math.floor(secs / 86400);
+      const hours = Math.floor((secs % 86400) / 3600);
+      const mins = Math.floor((secs % 3600) / 60);
+      const sec = secs % 60;
+      $d.textContent = String(days).padStart(2,'0');
+      $h.textContent = String(hours).padStart(2,'0');
+      $m.textContent = String(mins).padStart(2,'0');
+      $s.textContent = String(sec).padStart(2,'0');
+    }
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ----- load form component and handle submission -----
+    fetch('step-form.html')
+      .then(resp => resp.text())
+      .then(html => {
+        document.getElementById('form-placeholder').innerHTML = html;
+        window.translatePage && window.translatePage();
+        // dynamically load step-form logic
+        const stepScript = document.createElement('script');
+        stepScript.src = 'step-form.js';
+        document.body.appendChild(stepScript);
+        return;
+      })
+      .catch(console.error);
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!-- Step Form Component: greenyGarden Giveaway -->
+<style>
+  /* Full height video section */
+  .form-video-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  
+  /* Video background */
+  .video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: blur(1px);
+  }
+  
+  /* Glassmorphism container */
+  #step-form {
+    position: relative;
+    max-width: 640px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    color: #333;
+    overflow: hidden;
+    z-index: 10;
+  }
+  
+  /* Progress bar container */
+  .progress-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 8px;
+    background: rgba(178, 178, 178, 0.306);
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* Progress bar */
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--leaf-green-light);
+    transition: width 0.3s ease;
+}
+
+  .step { display:none; }
+  .step.active { display:block; }
+
+  .step fieldset { border:none; margin:0; padding:0; }
+  legend { font-weight:600; margin-bottom:1rem; color:#333; }
+  
+  /* Custom radio buttons with tomato sprite */
+  .inline-group {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  label {
+    display: flex;
+    align-items: center;
+    color: #333;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  /* Selected state */
+  label:has(input[type="radio"]:checked) {
+    background: rgba(46, 125, 70, 0.6);
+    color: #fff;
+  }
+
+  label:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+  
+  /* Hide default radio button */
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  /* Custom radio button with tomato sprite */
+  input[type="radio"] + span {
+    padding-left: 2.5rem;
+    position: relative;
+  }
+  
+  input[type="radio"] + span:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--leaf-green);
+    border-radius: 50%;
+    background-color: white;
+    transition: all 0.2s ease;
+  }
+  
+  /* Show tomato sprite when selected */
+  input[type="radio"]:checked + span:after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    bottom: -1px;
+    width: 32px;
+    height: 32px;
+    background: url('media/tomato32.png') no-repeat center center;
+    background-size: contain;
+  }
+  
+  input[type="radio"]:checked + span:before {
+    border-color: var(--leaf-green-light);
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+  
+  input[type="radio"]:focus + span:before {
+    box-shadow: 0 0 0 3px rgba(110, 165, 103, 0.3);
+  }
+
+  /* Navigation buttons */
+  .step .nav { margin-top:1.5rem; display:flex; gap:.5rem; justify-content:flex-end; }
+  .step .nav button {
+    background: var(--leaf-green-light);
+    color: var(--text-light);
+    border:none;
+    padding:.65rem 1.5rem;
+    border-radius: var(--radius);
+    cursor:pointer;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    transition:transform .2s, opacity .2s;
+  }
+  .step .nav button:hover { transform:scale(1.05); opacity:.9; }
+  .step .nav button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .score-circle{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:4px solid var(--leaf-green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:1rem auto 0;
+    font-size:1.25rem;
+    font-weight:600;
+    color:#333;
+  }
+</style>
+
+<form id="step-form" novalidate>
+    <div class="progress-container">
+      <div class="progress-bar" style="width: 0%"></div>
+    </div>
+  <div class="step active" data-step="1">
+    <fieldset>
+      <legend>1. <span data-i18n="q_plant_inserts"></span></legend>
+      <div class="inline-group">
+        <label>
+          <input type="radio" name="plant_inserts" value="12" required>
+          <span data-i18n="opt_12"></span>
+        </label>
+        <label>
+          <input type="radio" name="plant_inserts" value="24">
+          <span data-i18n="opt_24"></span>
+        </label>
+        <label>
+          <input type="radio" name="plant_inserts" value="36">
+          <span data-i18n="opt_36"></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" style="width:100%;" class="next-btn" data-i18n="btn_next"></button>
+    </div>
+  </div>
+
+  <div class="step" data-step="2">
+    <fieldset>
+      <legend>2. <span data-i18n="q_tower_type"></span></legend>
+      <div class="inline-group">
+        <label>
+          <input type="radio" name="tower_type" value="Aquaponic" required>
+          <span data-i18n="opt_aquaponic"></span>
+        </label>
+        <label>
+          <input type="radio" name="tower_type" value="Aeroponic">
+          <span data-i18n="opt_aeroponic"></span>
+        </label>
+        <label>
+          <input type="radio" name="tower_type" value="Hydroponic">
+          <span data-i18n="opt_hydroponic"></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" style="width:100%;" class="next-btn" data-i18n="btn_next"></button>
+    </div>
+  </div>
+
+  <div class="step" data-step="3">
+    <fieldset>
+      <legend>3. <span data-i18n="q_water_tank"></span></legend>
+      <div class="inline-group">
+        <label>
+          <input type="radio" name="water_tank" value="10" required>
+          <span data-i18n="opt_tank_10"></span>
+        </label>
+        <label>
+          <input type="radio" name="water_tank" value="15">
+          <span data-i18n="opt_tank_15"></span>
+        </label>
+        <label>
+          <input type="radio" name="water_tank" value="72">
+          <span data-i18n="opt_tank_72"></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" style="width:100%;" class="next-btn" data-i18n="btn_next"></button>
+    </div>
+  </div>
+
+  <!-- Score Screen -->
+  <div class="step" data-step="4">
+    <fieldset>
+      <div id="score-count" class="score-circle"></div>
+      <h2 id="score-title" style="margin-top:1rem; margin-bottom:0; font-size:3rem; text-transform: uppercase; font-weight:800; text-align: center; color: var(--leaf-green);" data-i18n="score_title"></h2>
+      <p id="score-message" style="font-size:1.5rem; text-transform: uppercase; font-weight:800; text-align: center;"></p>
+    </fieldset>
+    <div class="nav">
+      <button type="button" style="width:100%;" id="score-next-btn" class="next-btn"></button>
+    </div>
+  </div>
+
+  <!-- Contact information -->
+  <div class="step" data-step="5">
+    <fieldset>
+      <legend data-i18n="contact_info"></legend>
+      <label>
+        <span data-i18n="first_name"></span>
+        <input type="text" name="first_name" required>
+      </label>
+      <label>
+        <span data-i18n="last_name"></span>
+        <input type="text" name="last_name" required>
+      </label>
+      <label>
+        <span data-i18n="email"></span>
+        <input type="email" name="email" required>
+      </label>
+    </fieldset>
+    <div class="nav">
+      <button type="submit" style="width:100%;" data-i18n="btn_submit"></button>
+    </div>
+  </div>
+
+  <!-- Final Screen -->
+  <div class="step" data-step="6">
+    <fieldset>
+      <legend style="text-align: center; font-size: 2rem; font-weight: 800;" data-i18n="final_msg"></legend>
+      <p style="text-align: center;" data-i18n="final_msg_sub"></p>
+    </fieldset>
+  </div>
+</form>
+<script src="step-form.js"></script>
+<script src="emoji-confetti.js"></script>
